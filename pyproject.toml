@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "green-lag"
+version = "0.0.1"
+description = "Forecasting satellite vegetation anomalies 2-8 weeks ahead, with honest evaluation of how well forecasts transfer to unseen regions and years."
+readme = "README.md"
+requires-python = ">=3.11"
+# Dependencies are added in the commit that first needs each one.
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
+filterwarnings = ["error"]
