@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+*.egg-info/
+build/
+dist/
+
+# Data and large artefacts live outside Git (see docs once added)
+data/
+*.nc
+*.grib
+*.hdf
+*.tif
+*.tiff
+*.zarr/
+*.parquet
+
+# Secrets and local settings
+.env
+*.key
+.cdsapirc
+
+# Windows download markers
+*:Zone.Identifier
