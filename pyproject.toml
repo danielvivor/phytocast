@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "green-lag"
+name = "phytocast"
 version = "0.0.1"
 description = "Forecasting satellite vegetation anomalies 2-8 weeks ahead, with honest evaluation of how well forecasts transfer to unseen regions and years."
 readme = "README.md"

@@ -1,4 +1,4 @@
-# Green Lag
+# PhytoCast(Forecasting vegetation stress with measurable uncertainty)
 
 Forecasting satellite vegetation anomalies 2 to 8 weeks ahead, and testing honestly how well those forecasts transfer to regions and years they were not trained on.
 
@@ -17,7 +17,7 @@ How well do machine-learning forecasts of satellite vegetation stress transfer t
 ## Repository layout
 
 ```
-src/green_lag/   the Python package
+src/phyto_cast/   the Python package
 tests/           automated tests
 docs/            concept, research protocol, decisions (added next)
 ```
