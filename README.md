@@ -1,4 +1,4 @@
-# PhytoCast(Forecasting vegetation stress with measurable uncertainty)
+# Phytocast
 
 Forecasting satellite vegetation anomalies 2 to 8 weeks ahead, and testing honestly how well those forecasts transfer to regions and years they were not trained on.
 
@@ -14,12 +14,16 @@ How well do machine-learning forecasts of satellite vegetation stress transfer t
 - **Evaluation first:** chronological and geographic holdouts, simple baselines before any complex model, and automated tests that no input uses information from after the forecast is issued.
 - **Built in small steps:** the history of this repository is the development log, one change per commit.
 
+## Documents
+
+- [Project concept](docs/concept.md): vision, hypotheses, version 1 decisions, stages and risks.
+
 ## Repository layout
 
 ```
-src/phyto_cast/   the Python package
+src/phytocast/   the Python package
 tests/           automated tests
-docs/            concept, research protocol, decisions (added next)
+docs/            project concept (research protocol and decisions to follow)
 ```
 
 ## Licence
