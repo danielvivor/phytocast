@@ -17,13 +17,14 @@ How well do machine-learning forecasts of satellite vegetation stress transfer t
 ## Documents
 
 - [Project concept](docs/concept.md): vision, hypotheses, version 1 decisions, stages and risks.
+- [Research protocol](docs/research_protocol.md): definitions, splits, metrics and decision rules, fixed before any modelling.
 
 ## Repository layout
 
 ```
 src/phytocast/   the Python package
 tests/           automated tests
-docs/            project concept (research protocol and decisions to follow)
+docs/            project concept and research protocol
 ```
 
 ## Licence
