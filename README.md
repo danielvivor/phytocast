@@ -1,4 +1,5 @@
 # Phytocast
+[![Tests](https://github.com/danielvivor/phytocast/actions/workflows/tests.yml/badge.svg)](https://github.com/danielvivor/phytocast/actions/workflows/tests.yml)
 
 Forecasting satellite vegetation anomalies 2 to 8 weeks ahead, and testing honestly how well those forecasts transfer to regions and years they were not trained on.
 
