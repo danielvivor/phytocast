@@ -1,21 +1,23 @@
 """
 Time-based leakage rules, as code.
 
-These implement rules L1 and L3 of docs/research_protocol.md, section 9:
+These implement rules L1, L3, L4 and L5 of docs/research_protocol.md, section 9:
 
 - L1: no input may become available after the issue time.
 - L3: no training target period may end on or after the first issue date of
   the evaluation period.
+- L4: no training cell may lie inside the buffer of a held-out block.
+- L5: held-out blocks never appear in training, tuning or calibration.
 
 Each check raises ``LeakageError`` with a message that names the offenders,
 so a mistake stops the run instead of quietly flattering a result. The
-spatial rules (L4 and L5) and the remaining rules are added in later commits.
+remaining rules (L2, L6 and L7) are added in later commits.
 """
 
 from dataclasses import dataclass
 from datetime import timedelta
 
-from phytocast import composites
+from phytocast import composites, spatial
 
 
 class LeakageError(Exception):
@@ -128,3 +130,52 @@ def check_training_targets(samples, first_evaluation_issue):
             + "; ".join(problems[:5])
             + (f" (and {len(problems) - 5} more)" if len(problems) > 5 else "")
         )
+
+
+# ----------------------------------------------------------------------
+# L4 and L5: held-out places must stay out of development
+# ----------------------------------------------------------------------
+
+def _describe(cells, limit=3):
+    shown = ", ".join(f"({lat}, {lon})" for lat, lon in cells[:limit])
+
+    return shown + (f" and {len(cells) - limit} more" if len(cells) > limit else "")
+
+
+def check_training_buffer(training_cells, held_out_blocks, buffer_degrees=None):
+    """L4: raise if any training cell lies inside the buffer of a held-out block."""
+    buffer_degrees = spatial.config.BUFFER_DEGREES if buffer_degrees is None else buffer_degrees
+    inside = [
+        (lat, lon) for lat, lon in training_cells
+        if spatial.cell_role(lat, lon, held_out_blocks, buffer_degrees) == spatial.BUFFER
+    ]
+
+    if inside:
+        raise LeakageError(
+            f"L4 violated: {len(inside)} training cells lie within {buffer_degrees} degrees "
+            f"of a held-out block: {_describe(inside)}"
+        )
+
+
+def check_no_holdout_cells(cells_by_use, held_out_blocks):
+    """
+    L5: raise if a held-out cell is used for training, tuning or calibration.
+
+    Parameters
+    ----------
+    cells_by_use : dict
+        {use name: list of (lat, lon)}, for example {"training": [...], "tuning": [...]}.
+    """
+    problems = []
+
+    for use, cells in cells_by_use.items():
+        held = [
+            (lat, lon) for lat, lon in cells
+            if spatial.cell_role(lat, lon, held_out_blocks) == spatial.HOLDOUT
+        ]
+
+        if held:
+            problems.append(f"{use}: {len(held)} held-out cells: {_describe(held)}")
+
+    if problems:
+        raise LeakageError("L5 violated: " + "; ".join(problems))
