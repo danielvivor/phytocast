@@ -43,14 +43,18 @@ BUFFER_DEGREES = 2.0           # training cells this close to a held-out block a
 # Pilot regions
 # ----------------------------------------------------------------------
 
-def _tenths(value):
+def tenths(value):
     """Degrees as whole tenths, so comparisons avoid floating-point surprises."""
     return round(value * 10)
 
 
 @dataclass(frozen=True)
 class Region:
-    """A latitude-longitude box. Edges are included."""
+    """
+    A latitude-longitude box. The lower edges are included and the upper
+    edges are not, the same way blocks are cut, so a box that ends on a
+    block boundary does not reach into the next block.
+    """
 
     name: str
     lat_min: float
@@ -59,10 +63,10 @@ class Region:
     lon_max: float
 
     def contains(self, lat, lon):
-        """True if the point lies inside the box (edges included)."""
+        """True if the point lies inside the box (lower edges in, upper edges out)."""
         return (
-            _tenths(self.lat_min) <= _tenths(lat) <= _tenths(self.lat_max)
-            and _tenths(self.lon_min) <= _tenths(lon) <= _tenths(self.lon_max)
+            tenths(self.lat_min) <= tenths(lat) < tenths(self.lat_max)
+            and tenths(self.lon_min) <= tenths(lon) < tenths(self.lon_max)
         )
 
 

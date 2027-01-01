@@ -42,7 +42,7 @@ def test_region_edges_sit_on_the_grid():
     """Edges that are multiples of the grid step avoid half-cells at the border."""
     for region in config.PILOT_REGIONS:
         for edge in (region.lat_min, region.lat_max, region.lon_min, region.lon_max):
-            assert config._tenths(edge) == round(edge / config.GRID_STEP_DEGREES)
+            assert config.tenths(edge) == round(edge / config.GRID_STEP_DEGREES)
 
 
 def test_regions_do_not_overlap():
@@ -54,13 +54,13 @@ def test_regions_do_not_overlap():
     assert separated
 
 
-def test_contains_includes_edges_and_excludes_outside():
+def test_contains_includes_lower_edges_and_excludes_upper_edges():
     box = config.Region("box", 40.0, 45.0, 0.0, 5.0)
 
-    assert box.contains(40.0, 0.0)      # corner
-    assert box.contains(45.0, 5.0)      # opposite corner
-    assert box.contains(42.3, 2.7)
-    assert not box.contains(45.1, 2.0)
+    assert box.contains(40.0, 0.0)      # lower corner is inside
+    assert box.contains(44.9, 4.9)
+    assert not box.contains(45.0, 2.0)  # upper edges are outside
+    assert not box.contains(42.0, 5.0)
     assert not box.contains(42.0, -0.1)
 
 
