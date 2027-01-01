@@ -1,0 +1,30 @@
+{
+  "block_size_degrees": 5,
+  "holdout_fraction": 0.25,
+  "method": "per region, rank blocks by sha256('<seed>:<block id>') and hold out the first round_half_up(n_blocks * fraction)",
+  "regions": {
+    "central_europe": {
+      "blocks": {
+        "lat+45_lon+005": "development",
+        "lat+45_lon+010": "development",
+        "lat+45_lon+015": "holdout",
+        "lat+45_lon+020": "development",
+        "lat+50_lon+005": "development",
+        "lat+50_lon+010": "development",
+        "lat+50_lon+015": "holdout",
+        "lat+50_lon+020": "development"
+      }
+    },
+    "iberia": {
+      "blocks": {
+        "lat+35_lon+000": "development",
+        "lat+35_lon-005": "development",
+        "lat+35_lon-010": "holdout",
+        "lat+40_lon+000": "holdout",
+        "lat+40_lon-005": "development",
+        "lat+40_lon-010": "development"
+      }
+    }
+  },
+  "seed": 20261230
+}

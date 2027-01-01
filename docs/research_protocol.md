@@ -173,3 +173,5 @@ Robust anomaly; expanding reference period; spatial buffers of 0, 1 and 2 degree
 | Date | Item | Change | Reason |
 |---|---|---|---|
 | 2026-12-30 | All | Version 1.0 written | Initial protocol |
+| 2027-01-01 | 5.2 | The held-out share is applied per region (Iberia 2 of 6 blocks, Central Europe 2 of 8, rounded half up), so both climates are always represented; overall this holds out 4 of 14 blocks (29%) instead of exactly 25%. The draw ranks blocks by a SHA-256 hash of the seed and block name instead of a library random generator, so it is identical on every machine and Python version. The result is saved in `configs/spatial_split.json`. | Clarifies the method before any data exists or any model is trained; a single overall draw could have put every held-out block in one region. |
+| 2027-01-01 | 2 | Region boxes include their lower edges and exclude their upper edges. | Matches how blocks are cut, so a box ending on a block boundary does not create a one-row sliver block. |
